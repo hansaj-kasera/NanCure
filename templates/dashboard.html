@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NanCure Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- 🔥 NAVBAR -->
+<div class="nav">
+    <div class="nav-logo">NanCure</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+    </div>
+</div>
+
+<div class="main">
+
+    <div class="dashboard">
+
+        <!-- 🔹 LEFT: SUMMARY -->
+        <div class="result-card">
+
+            <h2>Your Plan</h2>
+
+            <!-- ✅ Goal Badge -->
+            <p class="goal-badge">{{ goal.replace('_', ' ').title() }}</p>
+
+            <!-- ✅ Calories -->
+            <div class="calorie-box">
+                <h1>{{ calories }}</h1>
+                <span>kcal/day</span>
+            </div>
+
+            <!-- ✅ Timeline -->
+            <p class="timeline">
+                ⏱ Estimated time: {{ weeks }} weeks
+            </p>
+
+            <!-- ✅ Insight -->
+            <p class="insight">{{ insight }}</p>
+
+        </div>
+
+        <!-- 🔹 RIGHT: MACROS -->
+        <div class="result-card">
+
+            <h2>Macros</h2>
+
+            <div class="macro">
+                <span>Protein ({{ protein }}g)</span>
+                <div class="progress">
+                    <div style="width: {{ protein/2 }}%"></div>
+                </div>
+            </div>
+
+            <div class="macro">
+                <span>Carbs ({{ carbs }}g)</span>
+                <div class="progress">
+                    <div style="width: {{ carbs/3 }}%"></div>
+                </div>
+            </div>
+
+            <div class="macro">
+                <span>Fats ({{ fats }}g)</span>
+                <div class="progress">
+                    <div style="width: {{ fats }}%"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 🔹 FULL WIDTH: DIET -->
+        <div class="result-card diet-card">
+
+            <h2>🍽 Diet Plan</h2>
+
+            <div id="dietPlan">
+                {% for item in diet %}
+                    <div class="diet-item">
+                        <span>{{ item.food }}</span>
+                        <span>
+                            {{ item.quantity }}g
+                            {% if item.count %}
+                                ({{ item.count }} {{ item.unit }})
+                            {% endif %}
+                        </span>
+
+                        {% if item.alt %}
+                        <div class="alt">
+                            👉 Alternative: {{ item.alt.name }} 
+                            ({{ item.alt.quantity }}g, {{ item.alt.count }} servings)
+                        </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

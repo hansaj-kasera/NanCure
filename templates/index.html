@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NanCure</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="nav">
+    <div class="nav-logo">NanCure</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+    </div>
+</div>
+
+<div class="main">
+
+    <!-- LEFT: INPUT -->
+    <div class="card">
+
+        <!-- ✅ FIXED LOGO (no h2 wrapping) -->
+        <div class="logo">
+    <img src="/static/logo.png" alt="NanCure Logo">
+        </div>
+
+        <p class="tagline">Smart Nutrition Intelligence</p>
+
+        <label>Age: <span id="ageVal">20</span></label>
+        <input type="range" id="age" min="10" max="60" value="20">
+
+        <label>Weight: <span id="weightVal">60</span> kg</label>
+        <input type="range" id="weight" min="30" max="120" value="60">
+
+        <label>Height: <span id="heightVal">170</span> cm</label>
+        <input type="range" id="height" min="140" max="200" value="170">
+
+        <select id="gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+        </select>
+
+        <select id="activity">
+            <option value="sedentary">Sedentary</option>
+            <option value="moderate">Moderate</option>
+            <option value="active">Active</option>
+        </select>
+
+        <select id="goal">
+            <option value="maintain">Maintain</option>
+            <option value="fat_loss">Fat Loss</option>
+            <option value="muscle_gain">Muscle Gain</option>
+        </select>
+
+        <select id="diet">
+            <option value="veg">Vegetarian</option>
+            <option value="nonveg">Non-Vegetarian</option>
+        </select>
+
+        <button onclick="calculate()">Calculate</button>
+    </div>
+
+    <!-- RIGHT: RESULT -->
+    <div class="result-card" id="resultCard">
+        <h2>Your NanCure Plan</h2>
+
+        <!-- ✅ LOADING -->
+        <p id="loading" style="display:none;">Calculating...</p>
+
+        <h1 id="calories"></h1>
+        <p id="macros"></p>
+
+        <h3>Diet</h3>
+        <div id="dietPlan"></div>
+    </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

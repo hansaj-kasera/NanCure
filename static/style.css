@@ -1,0 +1,299 @@
+/* 🔥 GLOBAL */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+/* 🔥 MAIN LAYOUT */
+.main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    gap: 30px;
+}
+
+/* 🔥 CARD STYLING */
+.card, .result-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    padding: 25px;
+    border-radius: 20px;
+    width: 320px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* 🔥 LOGO */
+.logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.logo img {
+    width: 160px;
+    opacity: 0;
+    transform: scale(0.8);
+    animation: logoFade 1s ease forwards;
+}
+
+/* Logo animation */
+@keyframes logoFade {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 🔥 TAGLINE */
+.tagline {
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.7;
+    margin-bottom: 15px;
+}
+
+/* 🔥 INPUTS */
+input[type="range"] {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+select {
+    width: 100%;
+    margin: 8px 0;
+    padding: 8px;
+    border-radius: 10px;
+    border: none;
+}
+
+/* 🔥 BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #ff7b00;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #ff9500;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* 🔥 RESULT CARD */
+.result-card {
+    animation: fadeIn 0.6s ease;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 🔥 CALORIES TEXT */
+h1 {
+    font-size: 40px;
+    margin: 10px 0;
+}
+
+/* 🔥 TIMELINE */
+.timeline {
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* 🔥 MACRO BARS */
+.macro {
+    margin: 15px 0;
+}
+
+.macro span {
+    font-size: 14px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.progress {
+    width: 100%;
+    height: 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress div {
+    height: 100%;
+    background: linear-gradient(90deg, #00ffcc, #00ffaa);
+    border-radius: 10px;
+}
+
+/* 🔥 DIET ITEMS */
+#dietPlan div {
+    background: rgba(255,255,255,0.1);
+    margin: 6px 0;
+    padding: 8px;
+    border-radius: 10px;
+}
+
+/* 🔥 NAVBAR */
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 30px;
+    box-sizing: border-box;
+
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+
+    z-index: 1000;
+}
+.nav-logo {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.nav-links a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: white;
+    opacity: 0.8;
+}
+
+.nav-links a:hover {
+    opacity: 1;
+}
+
+.main {
+    margin-top: 80px;  /* prevents overlap with navbar */
+}
+
+/* 🔥 DASHBOARD GRID */
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 800px;
+}
+
+/* Full width diet section */
+.diet-card {
+    grid-column: span 2;
+}
+
+/* 🔥 CALORIE BOX */
+.calorie-box {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.calorie-box h1 {
+    font-size: 55px;
+    margin: 0;
+}
+
+.calorie-box span {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* Smooth hover cards */
+.card, .result-card {
+    transition: 0.3s;
+}
+
+.card:hover, .result-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Button glow */
+button {
+    box-shadow: 0 0 10px rgba(255,123,0,0.5);
+}
+
+button:hover {
+    box-shadow: 0 0 20px rgba(255,123,0,0.8);
+}
+
+/* Diet item hover */
+#dietPlan div {
+    transition: 0.2s;
+}
+
+#dietPlan div:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* 🔥 DIET ITEMS */
+.diet-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    margin: 6px 0;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.diet-item:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.goal-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(0,255,170,0.2);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.insight {
+    margin-top: 10px;
+    font-size: 13px;
+    opacity: 0.8;
+    font-style: italic;
+}
+
+.alt {
+    display: none;
+    font-size: 12px;
+    margin-top: 5px;
+    opacity: 0.8;
+}
+
+.diet-item:hover .alt {
+    display: block;
+}
+
+/* 🔥 LOADING TEXT */
+#loading {
+    text-align: center;
+    font-size: 14px;
+    margin: 10px 0;
+}
