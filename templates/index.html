@@ -9,9 +9,15 @@
 <div class="nav">
     <div class="nav-logo">NanCure</div>
     <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-    </div>
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+
+    {% if session.get('user') %}
+        <a href="/logout">Logout ({{ session['user'] }})</a>
+    {% else %}
+        <a href="/login">Login</a>
+    {% endif %}
+</div>
 </div>
 
 <div class="main">

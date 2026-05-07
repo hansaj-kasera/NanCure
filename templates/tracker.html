@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NanCure Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="nav">
+    <div class="nav-logo">NanCure</div>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/tracker">Tracker</a>
+
+        {% if session.get('user') %}
+            <a href="/logout">Logout ({{ session['user'] }})</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="main">
+    <div class="result-card">
+
+        <h2>📓 Daily Food Tracker</h2>
+
+        <!-- 🔥 FORM -->
+        <form action="/add-log" method="POST" class="log-form">
+            <input type="text" name="food" placeholder="e.g. 2 eggs + 1 roti + rice" required>
+            <input type="text" name="quantity" placeholder="Quantity" required>
+            <button type="submit">Add</button>
+        </form>
+
+        <!-- 🔥 LOGS -->
+        <h3 style="margin-top:20px;">Today's Intake</h3>
+
+        <div>
+            {% for log in logs %}
+                <div class="diet-item">
+                    {{ log.food }} - {{ log.quantity }}
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
