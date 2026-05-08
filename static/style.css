@@ -25,6 +25,27 @@ body {
     font-size: 12px;
 }
 
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.input-group input[type="number"] {
+    width: 90px;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    background: #1e1e1e;
+    color: white;
+    font-size: 15px;
+}
+
+.input-group input[type="range"] {
+    flex: 1;
+}
+
 .clear-btn {
     margin-top: 15px;
     background: #aa0000;
