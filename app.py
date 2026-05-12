@@ -245,6 +245,14 @@ def calculate():
     )
 
 
+@app.route('/detailed-diet')
+def detailed_diet():
+
+    if 'user' not in session:
+        return redirect('/login')
+
+    return render_template("detailed_diet.html")
+
 # 🔹 RUN
 if __name__ == "__main__":
     app.run(debug=True)

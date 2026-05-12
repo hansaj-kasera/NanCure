@@ -70,81 +70,103 @@
         </div>
 
         <!-- 🔹 FULL WIDTH: DIET + TRACKER -->
-        <div class="result-card diet-card">
+        <div class="dashboard-bottom">
 
-            <h2>🍽 Diet Plan</h2>
+    <!-- LEFT SIDE -->
+    <div class="result-card diet-card">
 
-            <div id="dietPlan">
-                {% for item in diet %}
-                    <div class="diet-item">
-                        <span>{{ item.food }}</span>
-                        <span>
-                            {{ item.quantity }}
-                            {% if item.count %}
-                                ({{ item.count }} {{ item.unit }})
-                            {% endif %}
-                        </span>
+        <h2>🍽 Diet Plan</h2>
 
-                        {% if item.alt %}
-                        <div class="alt">
-                            👉 Alternative: {{ item.alt.name }} 
-                            ({{ item.alt.quantity }}g, {{ item.alt.count }} servings)
-                        </div>
-                        {% endif %}
-                    </div>
-                {% endfor %}
-            </div>
+        <div id="dietPlan">
 
-            <hr style="margin:25px 0; opacity:0.2;">
+            {% for item in diet %}
 
-            <!-- 🔥 AI FOOD INPUT -->
-            <h2>📓 Log Your Food</h2>
+                <div class="diet-item">
 
-            <form action="/add-log" method="POST" class="log-form">
-                <input 
-                    type="text" 
-                    name="food" 
-                    placeholder="e.g. 2 eggs + 1 roti + rice" 
-                    required
-                >
-                <button type="submit">Add Log</button>
-            </form>
+                    <span>{{ item.food }}</span>
 
-            <!-- 🔥 SHOW LOGS -->
-            <h2 style="margin-top:25px;">📊 Today's Intake</h2>
+                    <span>{{ item.quantity }}</span>
 
-            <div id="logs">
+                </div>
 
-    {% for log in logs %}
-
-        <div class="diet-item">
-
-            <span>
-                {{ log.food }} - {{ log.quantity }}
-            </span>
-
-            <form action="/delete-log/{{ log.id }}" method="POST">
-
-                <button class="delete-btn">
-                    Delete
-                </button>
-
-            </form>
+            {% endfor %}
 
         </div>
 
-    {% endfor %}
+        <div style="text-align:center; margin-top:25px;">
+
+            <a href="/detailed-diet">
+
+                <button class="detail-btn">
+                    View Detailed Diet Plan
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="result-card logger-card">
+
+        <h2>📓 Log Your Food</h2>
+
+        <form action="/add-log" method="POST" class="log-form">
+
+            <input
+                type="text"
+                name="food"
+                placeholder="e.g. 2 eggs + rice"
+                required
+            >
+
+            <button type="submit">
+                Add Log
+            </button>
+
+        </form>
+
+        <hr style="margin:20px 0; opacity:0.2;">
+
+        <h2>📊 Today's Intake</h2>
+
+        <div id="logs">
+
+            {% for log in logs %}
+
+                <div class="diet-item">
+
+                    <span>
+                        {{ log.food }}
+                    </span>
+
+                    <span>
+                        {{ log.quantity }}
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <form action="/clear-logs" method="POST">
+
+            <button
+                type="submit"
+                style="margin-top:20px;"
+            >
+                Clear Logs
+            </button>
+
+        </form>
+
+    </div>
 
 </div>
 
 
-<form action="/clear-logs" method="POST">
-
-    <button class="clear-btn">
-        Clear Today's Intake
-    </button>
-
-</form>
 
         </div>
 

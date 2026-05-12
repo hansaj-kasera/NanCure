@@ -10,21 +10,80 @@ body {
 .main {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start; /* Better alignment for dashboard content */
     min-height: 100vh;
-    gap: 30px;
+    padding: 20px;
+    box-sizing: border-box;
+    margin-top: 80px; /* prevents overlap with navbar */
 }
 
-.delete-btn {
-    background: #ff4d4d;
-    border: none;
-    padding: 6px 10px;
-    border-radius: 8px;
-    color: white;
-    cursor: pointer;
-    font-size: 12px;
+/* 🔥 DASHBOARD GRID - FIXED SPACING */
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Ensures cards stretch to meet in the middle */
+    gap: 20px;
+    width: 100%;
+    max-width: 900px; /* Controls total spread on large screens */
 }
 
+/* 🔥 CARD STYLING */
+.card, .result-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    padding: 25px;
+    border-radius: 20px;
+    width: 100%; /* Changed from 320px to fill the grid fractional space */
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+
+.card:hover, .result-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Full width diet section */
+.diet-card {
+    grid-column: span 2;
+}
+
+.dashboard-bottom {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    align-items: flex-start;
+}
+
+/* 🔥 LOGO */
+.logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.logo img {
+    width: 160px;
+    opacity: 0;
+    transform: scale(0.8);
+    animation: logoFade 1s ease forwards;
+}
+
+@keyframes logoFade {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 🔥 TAGLINE */
+.tagline {
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.7;
+    margin-bottom: 15px;
+}
+
+/* 🔥 INPUTS & GROUPS */
 .input-group {
     display: flex;
     align-items: center;
@@ -42,59 +101,13 @@ body {
     font-size: 15px;
 }
 
-.input-group input[type="range"] {
-    flex: 1;
-}
-
-.clear-btn {
-    margin-top: 15px;
-    background: #aa0000;
-}
-
-/* 🔥 CARD STYLING */
-.card, .result-card {
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(20px);
-    padding: 25px;
-    border-radius: 20px;
-    width: 320px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-}
-
-/* 🔥 LOGO */
-.logo {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 10px;
-}
-
-.logo img {
-    width: 160px;
-    opacity: 0;
-    transform: scale(0.8);
-    animation: logoFade 1s ease forwards;
-}
-
-/* Logo animation */
-@keyframes logoFade {
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-/* 🔥 TAGLINE */
-.tagline {
-    text-align: center;
-    font-size: 13px;
-    opacity: 0.7;
-    margin-bottom: 15px;
-}
-
-/* 🔥 INPUTS */
 input[type="range"] {
     width: 100%;
     margin-bottom: 10px;
+}
+
+.input-group input[type="range"] {
+    flex: 1;
 }
 
 select {
@@ -105,7 +118,7 @@ select {
     border: none;
 }
 
-/* 🔥 BUTTON */
+/* 🔥 BUTTONS */
 button {
     width: 100%;
     padding: 12px;
@@ -117,44 +130,47 @@ button {
     cursor: pointer;
     margin-top: 10px;
     transition: 0.2s;
+    box-shadow: 0 0 10px rgba(255,123,0,0.5);
 }
 
 button:hover {
     background: #ff9500;
+    box-shadow: 0 0 20px rgba(255,123,0,0.8);
 }
 
 button:active {
     transform: scale(0.95);
 }
 
-/* 🔥 RESULT CARD */
-.result-card {
-    animation: fadeIn 0.6s ease;
+.delete-btn {
+    background: #ff4d4d;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    width: auto;
+    margin-top: 0;
+    box-shadow: none;
 }
 
-/* Fade animation */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.clear-btn {
+    margin-top: 15px;
+    background: #aa0000;
 }
 
-/* 🔥 CALORIES TEXT */
-h1 {
-    font-size: 40px;
-    margin: 10px 0;
+/* 🔥 CALORIE BOX */
+.calorie-box {
+    text-align: center;
+    margin: 20px 0;
 }
 
-/* 🔥 TIMELINE */
-.timeline {
-    margin-top: 10px;
+.calorie-box h1 {
+    font-size: 55px;
+    margin: 0;
+}
+
+.calorie-box span {
     font-size: 14px;
-    opacity: 0.8;
+    opacity: 0.7;
 }
 
 /* 🔥 MACRO BARS */
@@ -183,109 +199,6 @@ h1 {
 }
 
 /* 🔥 DIET ITEMS */
-#dietPlan div {
-    background: rgba(255,255,255,0.1);
-    margin: 6px 0;
-    padding: 8px;
-    border-radius: 10px;
-}
-
-/* 🔥 NAVBAR */
-.nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 15px 30px;
-    box-sizing: border-box;
-
-    background: rgba(0,0,0,0.4);
-    backdrop-filter: blur(10px);
-
-    z-index: 1000;
-}
-.nav-logo {
-    font-weight: bold;
-    font-size: 18px;
-}
-
-.nav-links a {
-    margin-left: 20px;
-    text-decoration: none;
-    color: white;
-    opacity: 0.8;
-}
-
-.nav-links a:hover {
-    opacity: 1;
-}
-
-.main {
-    margin-top: 80px;  /* prevents overlap with navbar */
-}
-
-/* 🔥 DASHBOARD GRID */
-.dashboard {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    width: 800px;
-}
-
-/* Full width diet section */
-.diet-card {
-    grid-column: span 2;
-}
-
-/* 🔥 CALORIE BOX */
-.calorie-box {
-    text-align: center;
-    margin: 20px 0;
-}
-
-.calorie-box h1 {
-    font-size: 55px;
-    margin: 0;
-}
-
-.calorie-box span {
-    font-size: 14px;
-    opacity: 0.7;
-}
-
-/* Smooth hover cards */
-.card, .result-card {
-    transition: 0.3s;
-}
-
-.card:hover, .result-card:hover {
-    transform: translateY(-5px);
-}
-
-/* Button glow */
-button {
-    box-shadow: 0 0 10px rgba(255,123,0,0.5);
-}
-
-button:hover {
-    box-shadow: 0 0 20px rgba(255,123,0,0.8);
-}
-
-/* Diet item hover */
-#dietPlan div {
-    transition: 0.2s;
-}
-
-#dietPlan div:hover {
-    background: rgba(255,255,255,0.2);
-}
-
-/* 🔥 DIET ITEMS */
 .diet-item {
     display: flex;
     justify-content: space-between;
@@ -300,22 +213,6 @@ button:hover {
     background: rgba(255,255,255,0.2);
 }
 
-.goal-badge {
-    display: inline-block;
-    padding: 6px 12px;
-    border-radius: 20px;
-    background: rgba(0,255,170,0.2);
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-.insight {
-    margin-top: 10px;
-    font-size: 13px;
-    opacity: 0.8;
-    font-style: italic;
-}
-
 .alt {
     display: none;
     font-size: 12px;
@@ -327,9 +224,43 @@ button:hover {
     display: block;
 }
 
-/* 🔥 LOADING TEXT */
-#loading {
-    text-align: center;
-    font-size: 14px;
-    margin: 10px 0;
+/* 🔥 NAVBAR */
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    box-sizing: border-box;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+.nav-logo {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.nav-links a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: white;
+    opacity: 0.8;
+}
+
+/* 🔥 RESPONSIVE */
+@media(max-width:900px){
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+    .diet-card {
+        grid-column: span 1;
+    }
+    .dashboard-bottom{
+        flex-direction:column;
+    }
 }
